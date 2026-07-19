@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registration Form</title>
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.container {
+    width: 350px;
+    background: white;
+    padding: 30px;   /* increased padding inside card */
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Title */
+.container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+
+    box-sizing: border-box;  /* IMPORTANT FIX */
+}
+
+input:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 5px rgba(79,172,254,0.5);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #45a049;
+}
+
+.excel-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.excel-btn:hover {
+    background: #1976D2;
+}
+
+/* Small text */
+.note {
+    font-size: 12px;
+    color: gray;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Register Here</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="address" placeholder="Enter Address">
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+
+    <button class="submit-btn" onclick="addData()">Submit</button>
+    <button class="excel-btn" onclick="downloadExcel()">Download Excel</button>
+
+<!-- Excel Library -->
+
+
+<script>
+    const url = "https://script.google.com/macros/s/AKfycbzAoNmqbtm8YhEWP4Jy2uPC9gdnLSzAkUMclplGAtg0onidqHKrKoTfp-9Dz6d9MPMP/exec";
+let data = [];
+
+
+function addData() {
+
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+
+    if (!name || !address || !phone) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    fetch(url, {
+        method: "POST",
+        body: JSON.stringify({
+            name: name,
+            address: address,
+            phone: phone
+        })
+    })
+    .then(response => response.text())
+    .then(result => {
+        alert("Registration Successful!");
+
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("phone").value = "";
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Something went wrong.");
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
+
